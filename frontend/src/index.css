@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #f7f6f2;
+    color: #191b19;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #dce7e2;
+    color: #191b19;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #285b4a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-12 xl:px-16;
+  }
+
+  .input-field {
+    @apply h-11 w-full rounded-lg border border-line bg-surface-card px-3.5 text-sm text-ink-primary placeholder:text-ink-tertiary transition-colors hover:border-line-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15;
+  }
+
+  .textarea-field {
+    @apply w-full rounded-lg border border-line bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-tertiary transition-colors hover:border-line-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15;
+  }
+
+  .select-field {
+    @apply h-11 rounded-lg border border-line bg-surface-card px-3.5 text-sm text-ink-primary transition-colors hover:border-line-strong focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15;
+  }
+
+  .surface-card {
+    @apply rounded-[14px] border border-line bg-surface-card shadow-card;
+  }
+
+  .skeleton-shimmer {
+    @apply relative overflow-hidden bg-surface-muted;
+  }
+
+  .skeleton-shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 1.4s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Clean custom horizontal scrollbar for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}
